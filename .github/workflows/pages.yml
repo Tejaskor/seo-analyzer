@@ -36,8 +36,10 @@ jobs:
           VITE_API_URL: https://seo-p307.onrender.com
         run: npm run build --workspace frontend
 
-      - name: SPA fallback (copy index.html to 404.html)
-        run: cp frontend/dist/index.html frontend/dist/404.html
+      - name: SPA fallback + .nojekyll
+        run: |
+          cp frontend/dist/index.html frontend/dist/404.html
+          touch frontend/dist/.nojekyll
 
       - uses: actions/configure-pages@v5
 
