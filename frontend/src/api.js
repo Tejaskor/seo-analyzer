@@ -1,7 +1,23 @@
-const BASE = '/api';
+// Base URL of the backend API.
+// - In local dev VITE_API_URL is empty, so requests hit "/api" and Vite's
+//   dev-server proxy (see vite.config.js) forwards them to the local backend.
+// - In a hosted build (e.g. GitHub Pages) VITE_API_URL points at the deployed
+//   backend, e.g. https://seo-p307.onrender.com (see .env.production).
+const API_ORIGIN = (import.meta.env.VITE_API_URL || '').replace(/\/$/, '');
+
+// Public base used for API calls and for building absolute URLs (SSE, downloads).
+export const API_BASE = `${API_ORIGIN}/api`;
+
+// Turn a backend-relative path (e.g. "/exports/foo.pdf") into an absolute URL
+// against the configured backend origin so links work from GitHub Pages too.
+export function absoluteUrl(path) {
+  if (!path) return path;
+  if (/^https?:\/\//i.test(path)) return path; // already absolute
+  return `${API_ORIGIN}${path.startsWith('/') ? '' : '/'}${path}`;
+}
 
 async function http(path, init) {
-  const res = await fetch(BASE + path, {
+  const res = await fetch(API_BASE + path, {
     headers: { 'Content-Type': 'application/json' },
     ...init,
   });

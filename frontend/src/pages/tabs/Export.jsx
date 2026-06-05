@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { api } from '../../api.js';
+import { api, absoluteUrl } from '../../api.js';
 
 export default function Export({ report }) {
   const [busy, setBusy] = useState(null);
@@ -43,7 +43,7 @@ export default function Export({ report }) {
       {busy && <div className="mt-4 text-sm text-gray-500">Generating {busy}…</div>}
       {last && (
         <div className="mt-4 text-sm">
-          <a href={last.downloadUrl} target="_blank" rel="noreferrer" className="text-blue-600 hover:underline">Download {last.filename}</a>
+          <a href={absoluteUrl(last.downloadUrl)} target="_blank" rel="noreferrer" className="text-blue-600 hover:underline">Download {last.filename}</a>
         </div>
       )}
     </div>

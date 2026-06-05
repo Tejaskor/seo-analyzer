@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "description": "Production-grade Technical SEO Audit Tool",
+  "homepage": "https://tejaskor.github.io/seo-analyzer/",
   "workspaces": [
     "backend",
     "frontend"
@@ -13,7 +14,8 @@
     "dev:backend": "npm run dev -w backend",
     "dev:frontend": "npm run dev -w frontend",
     "build": "npm run build -w frontend",
-    "start": "npm run start -w backend"
+    "start": "npm run start -w backend",
+    "deploy": "npm run deploy -w frontend"
   },
   "devDependencies": {
     "concurrently": "^8.2.2"

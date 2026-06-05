@@ -32,7 +32,7 @@ jobs:
 
       - name: Build frontend
         env:
-          VITE_BASE_PATH: /seo/
+          VITE_BASE_PATH: /seo-analyzer/
           VITE_API_URL: https://seo-p307.onrender.com
         run: npm run build --workspace frontend
 
