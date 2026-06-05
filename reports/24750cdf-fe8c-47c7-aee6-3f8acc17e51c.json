@@ -1,6 +1,0 @@
-{
-  "sessionId": "24750cdf-fe8c-47c7-aee6-3f8acc17e51c",
-  "status": "error",
-  "error": "browserType.launch: Executable doesn't exist at /home/ttpl-lnve15-0157/.cache/ms-playwright/chromium_headless_shell-1217/chrome-headless-shell-linux64/chrome-headless-shell\n╔════════════════════════════════════════════════════════════╗\n║ Looks like Playwright was just installed or updated.       ║\n║ Please run the following command to download new browsers: ║\n║                                                            ║\n║     npx playwright install                                 ║\n║                                                            ║\n║ <3 Playwright Team                                         ║\n╚════════════════════════════════════════════════════════════╝",
-  "createdAt": 1778578392826
-}
