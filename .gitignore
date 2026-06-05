@@ -1,0 +1,14 @@
+node_modules
+.env
+.env.local
+reports/*.json
+exports/*.pdf
+exports/*.csv
+exports/*.json
+dist
+frontend/dist
+build
+.cache
+.vite
+.DS_Store
+*.log
